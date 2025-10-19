@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page 2</title>
+    <script src="https://cdn.jsdelivr.net/npm/driver.js@latest/dist/driver.js.iife.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/driver.js@latest/dist/driver.css" />
+</head>
+
+<body>
+    <h2 id="dashboard-overview">Dashboard Overview</h2>
+    <div id="analytics-section">View your analytics here.</div>
+
+    <script>
+        const driver = window.driver.js.driver;
+
+        const driverObj = driver({
+            showProgress: true,
+            steps: [
+                {
+                    element: '#dashboard-overview',
+                    popover: {
+                        title: 'Your Dashboard',
+                        description: 'This is where you can monitor your progress.',
+                        side: 'bottom'
+                    }
+                },
+                {
+                    element: '#analytics-section',
+                    popover: {
+                        title: 'Detailed Analytics',
+                        description: 'Dive deeper into your data.',
+                        side: 'right'
+                    },
+                    onNextClick: () => {
+                        // Navigate to the next page or end the tour
+                        window.location.href = 'page3.html?tour=true&step=2';
+                    },
+                    onPrevClick: () => {
+                        // Go back to the previous page
+                        window.location.href = 'index.html?tour=true&step=0';
+                    }
+                }
+            ]
+        });
+
+        // Start the tour if coming from a previous page
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('tour') === 'true' && urlParams.get('step') === '1') {
+            driverObj.drive();
+        }
+    </script>
+</body>
+
+</html>

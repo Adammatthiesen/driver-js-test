@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page 1</title>
+    <script src="https://cdn.jsdelivr.net/npm/driver.js@latest/dist/driver.js.iife.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/driver.js@latest/dist/driver.css" />
+</head>
+
+<body>
+    <h1 id="welcome-title">Welcome to our Application!</h1>
+    <p id="feature-intro">This is the first page of our tour, introducing a key feature.</p>
+    <button id="start-tour-btn">Start Tour</button>
+
+    <script>
+        const driver = window.driver.js.driver;
+
+        const driverObj = driver({
+            showProgress: true,
+            steps: [
+                {
+                    element: '#welcome-title',
+                    popover: {
+                        title: 'Welcome!',
+                        description: 'Let\'s take a quick tour of our application.',
+                        side: 'bottom'
+                    }
+                },
+                {
+                    element: '#feature-intro',
+                    popover: {
+                        title: 'Introducing Features',
+                        description: 'This section highlights our core functionalities.',
+                        side: 'left',
+                        onNextClick: () => {
+                            // Navigate to the next page and pass a parameter to indicate the tour's continuation
+                            console.log('Navigating to Page 2');
+                            window.location.href = './page2.html?tour=true&step=1';
+                        }
+                    },
+                }
+            ]
+        });
+
+        document.getElementById('start-tour-btn').addEventListener('click', () => {
+            driverObj.drive();
+        });
+
+        // If returning from another page to continue the tour
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('tour') === 'true' && urlParams.get('step') === '0') {
+            driverObj.drive();
+        }
+    </script>
+</body>
+
+</html>
